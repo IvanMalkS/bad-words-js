@@ -1,6 +1,6 @@
 {
   "name": "russian-bad-word-censor",
-  "version": "2.1.7",
+  "version": "2.1.8",
   "types": "./dist/index.d.ts",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

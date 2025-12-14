@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import RuCensor, { RuCensorLegacy } from '../';
+import RuCensor from '../';
 
 type CensorConstructor = new (variant?: 'strict' | 'normal') => {
   replace(text: string, replace: string): string;
@@ -13,7 +13,6 @@ type CensorConstructor = new (variant?: 'strict' | 'normal') => {
 
 const implementations: { name: string; Class: CensorConstructor }[] = [
   { name: 'RuCensor (Adapter/Core)', Class: RuCensor as any },
-  { name: 'RuCensorLegacy (Original)', Class: RuCensorLegacy as any },
 ];
 
 describe('RuCensor Library Tests', () => {
