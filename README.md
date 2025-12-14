@@ -28,19 +28,19 @@ yarn add russian-bad-word-censor
 ```typescript
 import RuCensor from 'russian-bad-word-censor';
 
-const censor = new RuCensor('strict')
+const censor = new RuCensor('strict');
 
 // Пример текста
-const text = "Этот текст содержит нецензурное слово: х*y";
+const text = 'Этот текст содержит нецензурное слово: х*y';
 
 // Проверка и замена нецензурных слов
-const result = censor.replace(text, "*");
-const isNeededToCheck = censor.isContainsBadWords(text) // bool
+const result = censor.replace(text, '*');
+const isNeededToCheck = censor.isContainsBadWords(text); // bool
 
 console.log(result);
 // Output: "Этот текст содержит нецензурное слово: ***"
 
-console.log(isNeededToCheck)
+console.log(isNeededToCheck);
 // Output: true
 ```
 
@@ -49,14 +49,14 @@ console.log(isNeededToCheck)
 Вы можете добавлять собственные шаблоны для поиска нецензурных слов:
 
 ```typescript
-const censor = new RuCensor('strict')
+const censor = new RuCensor('strict');
 censor.addBadWordPattern('[о][н]');
 
-const text = "Он шёл по дорожке";
-const result = censor.replace(text, "*");
+const text = 'Он шёл по дорожке';
+const result = censor.replace(text, '*');
 
 console.log(result);
-// Output: ** шёл по дорожке 
+// Output: ** шёл по дорожке
 ```
 
 ## Добавление слов, которые будут пропущены
@@ -64,11 +64,11 @@ console.log(result);
 Вы можете добавить слова, которые не будут считаться нецензурными:
 
 ```typescript
-const censor = new RuCensor()
-censor.addPassPatterns(/заштрихуй/gi)
+const censor = new RuCensor();
+censor.addPassPatterns(/заштрихуй/gi);
 
-const text = "Это слово заштрихуй не будет заменено.";
-const result = censor.replace(text, "*");
+const text = 'Это слово заштрихуй не будет заменено.';
+const result = censor.replace(text, '*');
 
 console.log(result);
 // Output: "Это слово заштрихуй не будет заменено."
@@ -77,8 +77,8 @@ console.log(result);
 ## Очистка списков паттернов
 
 ```typescript
-const censor = new RuCensor('strict')
-censor.addPassPatterns(/заштрихуй/gi)
+const censor = new RuCensor('strict');
+censor.addPassPatterns(/заштрихуй/gi);
 // Очистка списка нецензурных слов
 censor.clearBadWordPattern();
 
@@ -88,12 +88,12 @@ censor.clearPassPatterns();
 
 ## Различие strict и normal версий
 
-В ```strict``` версии гораздо больше проверок, на гитхаб репозитории можете запустить тесты, но она может не пропустить множество слов не имеющих матерного смысла
+В `strict` версии гораздо больше проверок, на гитхаб репозитории можете запустить тесты, но она может не пропустить множество слов не имеющих матерного смысла
 
 ## API
 
 API
-```RuCensor.replace(text: string, replace: string): string```
+`RuCensor.replace(text: string, replace: string): string`
 
 Проверяет текст на наличие нецензурных слов и заменяет их на указанную строку.
 
@@ -103,7 +103,7 @@ API
 
 - Возвращает: Обработанный текст.
 
-```RuCensor.isContainsBadWords(text: string): boolean```
+`RuCensor.isContainsBadWords(text: string): boolean`
 
 Проверяет текст на наличие нецензурных слов.
 
@@ -111,25 +111,25 @@ API
 
 - Возвращает: true, если найдены нецензурные слова, иначе false.
 
-```RuCensor.addBadWordPattern(pattern: string): void```
+`RuCensor.addBadWordPattern(pattern: string): void`
 
 Добавляет новый паттерн для поиска нецензурных слов.
 
 - pattern: Регулярное выражение или строка для поиска.
 
-```RuCensor.addWordsToPass(word: string): void```
+`RuCensor.addPassPatterns(word: string): void`
 
 Добавляет слово, которое будет пропущено при проверке.
 
 - word: Слово, которое не будет считаться нецензурны
 
-```RuCensor.clearBadWordPattern(): void```
+`RuCensor.clearBadWordPattern(): void`
 Очищает список паттернов для строгой проверки нецензурных слов и слов добавленных вами.
 
-```RuCensor.clearPassPatterns(): void```
+`RuCensor.clearPassPatterns(): void`
 Очищает список паттернов для слов, которые нужно пропустить.
 
-```RuCensor.getPretextPatterns(): string```
+`RuCensor.getPretextPatterns(): string`
 Возвращает шаблон для приставок, используемых в нецензурных словах.
 
 - Возвращает: Шаблон регулярного выражения, полезно для добавления новых слов
